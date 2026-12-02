@@ -3,8 +3,8 @@ export default function Footer() {
     return (
       <footer className="footer">
         <div className="container">
-          <p>© {year} ShopMimi · Bài tập môn Công nghệ lập trình hiện đại</p>
-          <p>Hotline: 1900 0000 · Email: hotro@shopmimi.vn</p>
+          <p>© {year} ShopQuangVinh · Bài tập môn Công nghệ lập trình hiện đại</p>
+          <p>Hotline: 1900 4847 · Email: hotro@shopquangvinh.vn</p>
         </div>
       </footer>
     );
