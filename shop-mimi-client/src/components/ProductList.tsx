@@ -1,24 +1,21 @@
-import ProductCard from "./ProductCard";
 import type { Product } from "../data/products";
+import ProductCard from "./ProductCard";
 
 type Props = {
   title: string;
   items: Product[];
-  onAdd: (product: Product) => void;
 };
 
-export default function ProductList({ title, items, onAdd }: Props) {
+export default function ProductList({ title, items }: Props) {
   return (
-    <section className="container">
-      <h2 className="section-title">
-        {title} <small>({items.length})</small>
-      </h2>
+    <section className="container section">
+      <h2 className="section-title">{title}</h2>
       {items.length === 0 ? (
-        <p className="empty">Không tìm thấy sản phẩm phù hợp.</p>
+        <p className="status">Không tìm thấy sản phẩm phù hợp.</p>
       ) : (
         <div className="product-grid">
-          {items.map((p) => (
-            <ProductCard key={p.id} product={p} onAdd={onAdd} />
+          {items.map((product) => (
+            <ProductCard key={product.id} product={product} />
           ))}
         </div>
       )}
