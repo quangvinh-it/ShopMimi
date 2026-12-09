@@ -1,0 +1,76 @@
+### Kiểm tra server
+GET http://localhost:4000/api/health
+
+### Lấy tất cả sản phẩm
+GET http://localhost:4000/api/products
+
+### Tìm kiếm (kết quả: Áo thun basic)
+GET http://localhost:4000/api/products?keyword=thun&category=Thời%20trang
+
+### Lấy một sản phẩm
+GET http://localhost:4000/api/products/2
+
+### Thêm sản phẩm (201, id 7)
+POST http://localhost:4000/api/products
+Content-Type: application/json
+
+{
+  "name": "Mũ lưỡi trai",
+  "price": 99000,
+  "category": "Phụ kiện",
+  "stock": 30
+}
+
+### Thêm dữ liệu không hợp lệ (400)
+POST http://localhost:4000/api/products
+Content-Type: application/json
+
+{
+  "name": "",
+  "price": -5
+}
+
+### Sửa sản phẩm (200)
+PUT http://localhost:4000/api/products/1
+Content-Type: application/json
+
+{
+  "price": 135000,
+  "stock": 10
+}
+
+### Không cho phép giá âm khi cập nhật (400)
+PUT http://localhost:4000/api/products/1
+Content-Type: application/json
+
+{
+  "price": -1
+}
+
+### Cập nhật tồn kho (200)
+PATCH http://localhost:4000/api/products/1/stock
+Content-Type: application/json
+
+{
+  "stock": 10
+}
+
+### Không cho phép tồn kho âm (400)
+PATCH http://localhost:4000/api/products/1/stock
+Content-Type: application/json
+
+{
+  "stock": -1
+}
+
+### Danh mục không trùng (200)
+GET http://localhost:4000/api/categories
+
+### Xóa sản phẩm 6 (204)
+DELETE http://localhost:4000/api/products/6
+
+### Lấy lại sản phẩm 6 (404)
+GET http://localhost:4000/api/products/6
+
+### Route không tồn tại (404)
+GET http://localhost:4000/api/xyz

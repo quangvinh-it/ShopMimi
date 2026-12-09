@@ -1,13 +1,20 @@
 import type { Product } from "../data/products";
 
-const DATA_URL = "/data/products.json";
+type ApiProduct = Omit<Product, "image"> & {
+  image_url: string | null;
+};
 
 export async function getProducts(): Promise<Product[]> {
-  const res = await fetch(DATA_URL);
+  const res = await fetch("/api/products");
   if (!res.ok) {
     throw new Error(`Không tải được danh sách sản phẩm (mã lỗi ${res.status})`);
   }
-  return res.json();
+
+  const products: ApiProduct[] = await res.json();
+  return products.map(({ image_url, ...product }) => ({
+    ...product,
+    image: image_url ?? "",
+  }));
 }
 
 export async function getProductById(id: number): Promise<Product | undefined> {
