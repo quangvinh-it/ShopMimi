@@ -1,76 +1,123 @@
-### Kiểm tra server
-GET http://localhost:4000/api/health
+@api = http://localhost:4000/api
 
-### Lấy tất cả sản phẩm
-GET http://localhost:4000/api/products
+### Health
+GET {{api}}/health
 
-### Tìm kiếm (kết quả: Áo thun basic)
-GET http://localhost:4000/api/products?keyword=thun&category=Thời%20trang
+### Categories (200, 4 categories)
+GET {{api}}/categories
 
-### Lấy một sản phẩm
-GET http://localhost:4000/api/products/2
+### Pagination and sort (200, 4 cheapest products, total 12)
+GET {{api}}/products?page=1&limit=4&sort=price_asc
 
-### Thêm sản phẩm (201, id 7)
-POST http://localhost:4000/api/products
+### Accent-insensitive search (includes Áo thun basic and Áo khoác gió)
+GET {{api}}/products?keyword=ao
+
+### Filter by category id
+GET {{api}}/products?categoryId=1
+
+### Invalid query (400, errors for sort and page)
+GET {{api}}/products?sort=abc&page=0
+
+### Product details
+GET {{api}}/products/1
+
+### Create product (201)
+POST {{api}}/products
 Content-Type: application/json
 
 {
   "name": "Mũ lưỡi trai",
   "price": 99000,
-  "category": "Phụ kiện",
+  "categoryId": 4,
   "stock": 30
 }
 
-### Thêm dữ liệu không hợp lệ (400)
-POST http://localhost:4000/api/products
+### Invalid product (400, errors for name, price and categoryId)
+POST {{api}}/products
 Content-Type: application/json
 
 {
-  "name": "",
-  "price": -5
-}
-
-### Sửa sản phẩm (200)
-PUT http://localhost:4000/api/products/1
-Content-Type: application/json
-
-{
-  "price": 135000,
-  "stock": 10
-}
-
-### Không cho phép giá âm khi cập nhật (400)
-PUT http://localhost:4000/api/products/1
-Content-Type: application/json
-
-{
+  "name": "A",
   "price": -1
 }
 
-### Cập nhật tồn kho (200)
-PATCH http://localhost:4000/api/products/1/stock
+### Invalid category reference (400)
+POST {{api}}/products
 Content-Type: application/json
 
 {
-  "stock": 10
+  "name": "Sản phẩm lỗi danh mục",
+  "price": 100000,
+  "categoryId": 99
 }
 
-### Không cho phép tồn kho âm (400)
-PATCH http://localhost:4000/api/products/1/stock
+### Update product (PUT requires a complete valid product body)
+PUT {{api}}/products/1
 Content-Type: application/json
 
 {
-  "stock": -1
+  "name": "Áo thun basic",
+  "price": 135000,
+  "categoryId": 1,
+  "stock": 12,
+  "image": "https://placehold.co/400x300?text=Ao+thun",
+  "description": "Áo thun cotton 100%, form regular."
 }
 
-### Danh mục không trùng (200)
-GET http://localhost:4000/api/categories
+### Set product stock
+PATCH {{api}}/products/1/stock
+Content-Type: application/json
 
-### Xóa sản phẩm 6 (204)
-DELETE http://localhost:4000/api/products/6
+{
+  "stock": 12
+}
 
-### Lấy lại sản phẩm 6 (404)
-GET http://localhost:4000/api/products/6
+### Create order (201, total uses current database prices; product 1 stock decreases by 2)
+POST {{api}}/orders
+Content-Type: application/json
 
-### Route không tồn tại (404)
-GET http://localhost:4000/api/xyz
+{
+  "customerName": "Nguyễn Văn An",
+  "phone": "0912345678",
+  "address": "123 Đường Nguyễn Huệ, Quận 1",
+  "items": [
+    { "productId": 1, "quantity": 2 },
+    { "productId": 4, "quantity": 1 }
+  ]
+}
+
+### Oversell (409, stock is unchanged)
+POST {{api}}/orders
+Content-Type: application/json
+
+{
+  "customerName": "Nguyễn Văn An",
+  "phone": "0912345678",
+  "address": "123 Đường Nguyễn Huệ, Quận 1",
+  "items": [
+    { "productId": 2, "quantity": 50 }
+  ]
+}
+
+### List pending orders
+GET {{api}}/orders?status=pending
+
+### Invalid order status filter (400)
+GET {{api}}/orders?status=not-a-status
+
+### Get order by id
+GET {{api}}/orders/1
+
+### Cancel order (replace 1 with an existing order id; stock is restored atomically)
+PATCH {{api}}/orders/1/status
+Content-Type: application/json
+
+{
+  "status": "cancelled"
+}
+
+### Delete a product referenced by an order (409)
+DELETE {{api}}/products/1
+
+### Missing route (404)
+GET {{api}}/missing

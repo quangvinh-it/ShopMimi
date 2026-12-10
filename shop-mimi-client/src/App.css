@@ -508,6 +508,62 @@ main section + section {
   margin-bottom: 2rem;
 }
 
+.checkout-form {
+  display: grid;
+  gap: 1rem;
+  max-width: 560px;
+  margin: 0 0 2rem auto;
+  padding: 1.25rem;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.checkout-form h3 {
+  margin-bottom: 0.25rem;
+}
+
+.checkout-form label {
+  display: grid;
+  gap: 0.4rem;
+  font-weight: 600;
+}
+
+.checkout-form input,
+.checkout-form textarea {
+  width: 100%;
+  padding: 0.7rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.checkout-form textarea {
+  resize: vertical;
+}
+
+.checkout-submit {
+  min-height: 44px;
+}
+
+.checkout-error {
+  color: #b42318;
+}
+
+.order-success {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+}
+
+.order-success h2 {
+  color: #16803c;
+}
+
+.order-continue {
+  margin-top: 0.5rem;
+}
+
 .link-btn {
   background: none;
   border: none;
